@@ -1,0 +1,16 @@
+{% comment %}
+  The selected Papers of the home page, in the order of the citation keys in page.selected_papers.
+  The other Papers are rendered too, hidden: assets/js/bibsearch.js shows them while the search box has a term.
+{% endcomment %}
+{% capture unselected_filter %}
+  {%- for key in page.selected_papers -%}
+    key!={{ key }}{% unless forloop.last %} && {% endunless %}
+  {%- endfor -%}
+{% endcapture %}
+<div class="publications">
+  {% for key in page.selected_papers %}{% nocite key %}{% endfor %}
+  {% bibliography --cited_in_order --group_by none %}
+  <div class="unselected-papers" hidden>
+    {% bibliography --group_by none --query @*[{{unselected_filter}}] %}
+  </div>
+</div>

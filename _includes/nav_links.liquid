@@ -1,0 +1,20 @@
+{% comment %}
+  The navigation links: the pages with nav: true, in nav_order (home, publications, about me).
+  The current page has the class "active"; the styles show it by the theme colour only.
+  Used twice: by the top bar for narrow screens (_includes/header.liquid, list=true wraps each link in an li)
+  and by the side navigation for wide screens (_layouts/default.liquid).
+{% endcomment %}
+{% assign nav_pages = site.pages | where: 'nav', true | sort: 'nav_order' %}
+{% for p in nav_pages %}
+  {% if include.list %}<li class="nav-item{% if page.url == p.url %} active{% endif %}">{% endif %}
+  <a
+    class="{{ include.link_class }}{% if page.url == p.url %} active{% endif %}"
+    href="{{ p.url | relative_url }}"
+    {% if page.url == p.url %}
+      aria-current="page"
+    {% endif %}
+  >
+    {{- p.title -}}
+  </a>
+  {% if include.list %}</li>{% endif %}
+{% endfor %}

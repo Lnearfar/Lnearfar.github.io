@@ -1,0 +1,17 @@
+{% comment %}
+  The footer: one line of small grey text after the content, not fixed to the window.
+{% endcomment %}
+<footer class="site-footer" role="contentinfo">
+  &copy; {{ site.data[site.active_lang].strings.footer.copyright }}
+  {{ site.time | date: '%Y' }}
+  {{ site.first_name }}
+  {% if site.middle_name %}{{ site.middle_name }} {% endif %}
+  {{- site.last_name }}. {{ site.data[site.active_lang].strings.footer_text }}
+  {% if site.impressum_path %}
+    <a href="{{ site.url }}{{ site.baseurl }}{{ site.impressum_path }}">Impressum</a>.
+  {% endif %}
+  {% if site.last_updated %}
+    {{- site.data[site.active_lang].strings.footer.last_updated }}
+    {{ 'now' | date: '%B %d, %Y' }}.
+  {% endif %}
+</footer>

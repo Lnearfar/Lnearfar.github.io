@@ -1,0 +1,37 @@
+{% comment %}
+  Profile header: the block at the top of Home that introduces the site owner.
+  Avatar | identity lines: the name (Chinese name in brackets), the role, the affiliation, the advisor, the Profile links.
+  Data: the name from _config.yml, the other fields from page.profile, the Profile links from _data/socials.yml.
+  Styles: .profile-header in _sass/_base.scss.
+{% endcomment %}
+{% capture english_name %}{{ site.first_name }}{% if site.middle_name %} {{ site.middle_name }}{% endif %} {{ site.last_name }}{% endcapture %}
+<header class="profile-header">
+  {% if page.profile.image %}
+    <img
+      class="profile-avatar"
+      src="{{ page.profile.image | prepend: 'assets/img/' | relative_url | bust_file_cache }}"
+      alt="{{ english_name }}"
+      width="900"
+      height="1200"
+      loading="eager"
+    >
+  {% endif %}
+  <div class="profile-identity">
+    <h1 class="profile-name">
+      {{ english_name -}}
+      {% if page.profile.chinese_name %}
+        <span class="profile-chinese-name">({{ page.profile.chinese_name }})</span>
+      {% endif %}
+    </h1>
+    {% if page.profile.role %}
+      <p class="profile-role">{{ page.profile.role }}</p>
+    {% endif %}
+    {% if page.profile.affiliation %}
+      <p class="profile-affiliation">{{ page.profile.affiliation }}</p>
+    {% endif %}
+    {% if page.profile.advisor %}
+      <p class="profile-advisor">Advised by <a href="{{ page.profile.advisor_url }}">{{ page.profile.advisor }}</a></p>
+    {% endif %}
+    <div class="profile-links">{% social_links %}</div>
+  </div>
+</header>

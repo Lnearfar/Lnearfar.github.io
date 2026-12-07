@@ -2,19 +2,31 @@
  * Content
  ******************************************************************************/
 
+// Base size: the rem-based sizes of the theme shrink with it
+html {
+  font-size: 14.5px;
+}
+
 body {
+  font-family: $font-family-text;
+  font-weight: 400;
   padding-bottom: 70px;
   color: var(--global-text-color);
   background-color: var(--global-bg-color);
 
-  h1, h2, h3, h4, h5, h6 {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
     scroll-margin-top: 66px;
   }
 }
 
 body.fixed-top-nav {
   // Add some padding for the nav-bar.
-  padding-top: 56px;
+  padding-top: 57px;
 }
 
 body.sticky-bottom-footer {
@@ -26,6 +38,71 @@ body.sticky-bottom-footer {
   max-width: $max-content-width;
 }
 
+// Navigation (docs/adr/0002-plain-homepage-with-left-navigation.md). Narrow screens: the top bar of
+// _includes/header.liquid. Wide screens: the side navigation of _layouts/default.liquid, a light grey
+// box at the left of the content that stays in view while the page scrolls.
+.page-frame {
+  margin-top: 2rem;
+}
+
+.side-nav {
+  display: none;
+}
+
+@media (min-width: $nav-breakpoint) {
+  #navbar {
+    display: none;
+  }
+
+  body.fixed-top-nav {
+    padding-top: 0;
+  }
+
+  .page-frame {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    column-gap: 1.1rem;
+    align-items: start;
+  }
+
+  .side-nav {
+    position: sticky;
+    top: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    padding: 0.75rem 0.9rem;
+    border-radius: 4px;
+    background: rgba(127, 127, 127, 0.09);
+
+    a {
+      padding: 0 0.6rem 0 0.4rem;
+      color: var(--global-text-color);
+
+      &.active {
+        color: var(--global-theme-color);
+      }
+    }
+  }
+
+  .side-nav-name {
+    padding-bottom: 0.3rem;
+    margin-bottom: 0.25rem;
+    border-bottom: 1px solid var(--global-divider-color);
+  }
+}
+
+// Footer: one line of small grey text after the content
+.site-footer {
+  margin: 3rem 0 1.5rem;
+  font-size: 0.8rem;
+  color: var(--global-text-color-light);
+
+  a {
+    color: inherit;
+  }
+}
+
 // Profile
 .profile {
   img {
@@ -35,13 +112,11 @@ body.sticky-bottom-footer {
 
 // TODO: redefine content layout.
 
-
 /******************************************************************************
  * Publications
  ******************************************************************************/
 
 // TODO: redefine publications layout.
-
 
 /*****************************************************************************
 * Projects

@@ -1,6 +1,6 @@
-"AJP":
-  url: https://aapt.scitation.org/journal/ajp
-  color: "#00369f"
-
-"PhysRev":
-  url: https://journals.aps.org/
+# Badge colours for the venue abbreviations used in _bibliography/papers.bib ("abbr").
+# The badge links to the paper itself (its DOI, or else its arXiv page).
+"TAC":
+  color: "#23508f"
+"arXiv":
+  color: "#6c757d"
