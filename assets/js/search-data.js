@@ -49,6 +49,13 @@ ninja.data = [{
           window.open("mailto:%6A%69%6E%67%79%75%61%6E.%6C%69@%62%69%74.%65%64%75.%63%6E", "_blank");
         },
       },{
+        id: 'social-scholar',
+        title: 'Google Scholar',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://scholar.google.com/citations?user=G0lhQIwAAAAJ", "_blank");
+        },
+      },{
         id: 'social-github',
         title: 'GitHub',
         section: 'Socials',
