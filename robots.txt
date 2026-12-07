@@ -1,4 +1,4 @@
 User-agent: *
 Disallow:
 
-Sitemap: https://Lnearfar.github.io/sitemap.xml
+Sitemap: https://lnearfar.github.io/sitemap.xml
